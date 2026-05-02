@@ -1,7 +1,7 @@
 import { useState } from "react";
 import API from "../services/api";
 import { useNavigate } from "react-router-dom";
-import "../styles/login.css"; // ✅ reuse same CSS
+import "../styles/login.css"; 
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ export default function Signup() {
     setSuccess("");
 
     if (!form.name || !form.email || !form.password) {
-      setError("All fields are required ❌");
+      setError("All fields are required ");
       return;
     }
 
@@ -30,14 +30,14 @@ export default function Signup() {
 
       const res = await API.post("/auth/signup", form);
 
-      setSuccess(res.data.msg || "Signup successful! Now login 👇");
+      setSuccess(res.data.msg || "Signup successful! Now login ");
 
       setTimeout(() => {
         navigate("/");
       }, 2000);
 
     } catch (err) {
-      setError(err.response?.data?.msg || "Signup failed ❌");
+      setError(err.response?.data?.msg || "Signup failed ");
     } finally {
       setLoading(false);
     }
@@ -86,7 +86,7 @@ export default function Signup() {
           className="login-btn admin-btn"
           onClick={() => navigate("/")}
         >
-          ⬅ Back to Login
+          Back to Login
         </button>
 
       </div>

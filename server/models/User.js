@@ -26,6 +26,6 @@ const userSchema = new mongoose.Schema({
     default: "member"
   }
 
-}, { timestamps: true }); // 🔥 adds createdAt & updatedAt
+}, { timestamps: true }); 
 
 module.exports = mongoose.model("User", userSchema);

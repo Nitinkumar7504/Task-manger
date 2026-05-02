@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import API from "../services/api";
 import { useNavigate } from "react-router-dom";
-import "../styles/login.css"; // ✅ CSS import
+import "../styles/login.css";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // 🔁 Auto redirect if already logged in
+  
   useEffect(() => {
     const role = localStorage.getItem("role");
 
@@ -22,12 +22,12 @@ export default function Login() {
     else if (role === "member") navigate("/dashboard");
   }, [navigate]);
 
-  // 🔐 Handle Login
+ 
   const handleLogin = async () => {
     setError("");
 
     if (!form.email || !form.password) {
-      setError("All fields are required ❌");
+      setError("All fields are required ");
       return;
     }
 
@@ -46,7 +46,7 @@ export default function Login() {
       }
 
     } catch (err) {
-      setError(err.response?.data?.msg || "Invalid credentials ❌");
+      setError(err.response?.data?.msg || "Invalid credentials ");
     } finally {
       setLoading(false);
     }

@@ -3,24 +3,20 @@ const Project = require("../models/Project");
 const auth = require("../middleware/auth");
 
 
-// ✅ CREATE PROJECT (ADMIN ONLY)
 router.post("/create", auth, async (req, res) => {
   try {
     console.log("User:", req.user);
 
     const { name, description } = req.body;
 
-    // 🔐 only admin can create project
     if (req.user.role !== "admin") {
       return res.status(403).json({ msg: "Admin only" });
     }
 
-    // validation
     if (!name || name.trim() === "") {
       return res.status(400).json({ msg: "Project name is required" });
     }
 
-    // optional: prevent duplicate names
     const exists = await Project.findOne({ name });
     if (exists) {
       return res.status(400).json({ msg: "Project already exists" });
@@ -42,7 +38,6 @@ router.post("/create", auth, async (req, res) => {
 });
 
 
-// ✅ ADD MEMBER (ADMIN ONLY)
 router.post("/add-member", auth, async (req, res) => {
   try {
     const { projectId, userId } = req.body;
@@ -74,7 +69,6 @@ router.post("/add-member", auth, async (req, res) => {
 });
 
 
-// ✅ GET MY PROJECTS
 router.get("/my", auth, async (req, res) => {
   try {
     const projects = await Project.find({
@@ -92,7 +86,6 @@ router.get("/my", auth, async (req, res) => {
 });
 
 
-// ✅ DELETE PROJECT (ADMIN ONLY)
 router.delete("/:id", auth, async (req, res) => {
   try {
     if (req.user.role !== "admin") {

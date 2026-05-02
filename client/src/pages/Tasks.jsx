@@ -14,21 +14,16 @@ export default function Tasks() {
     dueDate: ""
   });
 
-  // =========================
-  // FETCH TASKS
-  // =========================
+ 
   const fetchTasks = async () => {
     try {
-      const res = await API.get("/tasks/my"); // ✅ correct route
+      const res = await API.get("/tasks/my");
       setTasks(res.data);
     } catch (err) {
       console.log(err);
     }
   };
 
-  // =========================
-  // FETCH PROJECTS
-  // =========================
   const fetchProjects = async () => {
     try {
       const res = await API.get("/projects/my");
@@ -43,23 +38,21 @@ export default function Tasks() {
     fetchProjects();
   }, []);
 
-  // =========================
-  // CREATE TASK
-  // =========================
+  
   const createTask = async () => {
     try {
       if (!form.title || !form.projectId) {
-        return alert("Title & Project required ❌");
+        return alert("Title & Project required ");
       }
 
       await API.post("/tasks/create", {
         title: form.title,
         description: form.description,
-        projectId: form.projectId,   // ✅ FIXED
+        projectId: form.projectId,   
         dueDate: form.dueDate
       });
 
-      alert("Task Created ✅");
+      alert("Task Created ");
 
       setForm({
         title: "",
@@ -72,7 +65,7 @@ export default function Tasks() {
 
     } catch (err) {
       console.log(err);
-      alert("Error creating task ❌");
+      alert("Error creating task ");
     }
   };
 
@@ -82,7 +75,7 @@ export default function Tasks() {
 
       <h2>Tasks</h2>
 
-      {/* ================= FORM ================= */}
+    
       <div style={{ marginBottom: "20px" }}>
         <input
           placeholder="Title"
@@ -100,7 +93,6 @@ export default function Tasks() {
           }
         />
 
-        {/* ✅ PROJECT DROPDOWN */}
         <select
           value={form.projectId}
           onChange={(e) =>
@@ -127,7 +119,7 @@ export default function Tasks() {
         <button onClick={createTask}>Create Task</button>
       </div>
 
-      {/* ================= TASK LIST ================= */}
+      
       {tasks.length === 0 ? (
         <p>No tasks yet</p>
       ) : (

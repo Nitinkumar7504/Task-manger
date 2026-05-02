@@ -11,7 +11,7 @@ export default function Dashboard() {
     completed: 0,
     pending: 0,
     overdue: 0,
-    progress: 0 // ✅ added
+    progress: 0 
   });
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function Dashboard() {
         t => t.dueDate && new Date(t.dueDate) < new Date() && t.status !== "completed"
       ).length;
 
-      // ✅ PROGRESS CALCULATION
+     
       const progress = total > 0 ? (completed / total) * 100 : 0;
 
       setStats({ total, completed, pending, overdue, progress });
@@ -79,7 +79,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* ✅ PROGRESS DISPLAY */}
+     
       <div className="progress-section">
         <h3>Progress: {stats.progress.toFixed(0)}%</h3>
 

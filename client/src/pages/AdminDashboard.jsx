@@ -19,7 +19,7 @@ export default function AdminDashboard() {
         Logout
       </button>
 
-      {/* ✅ ONLY THIS */}
+     
       <div className="admin-section">
         <Projects />
       </div>

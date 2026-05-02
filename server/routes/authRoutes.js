@@ -4,28 +4,25 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
 
-// =====================
-// ✅ SIGNUP
-// =====================
 router.post("/signup", async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
 
-    // validation
+    
     if (!name || !email || !password) {
       return res.status(400).json({ msg: "All fields required" });
     }
 
-    // check existing user
+    
     const exists = await User.findOne({ email });
     if (exists) {
       return res.status(400).json({ msg: "Email already exists" });
     }
 
-    // hash password
+    
     const hashed = await bcrypt.hash(password, 10);
 
-    // create user
+  
     const user = await User.create({
       name,
       email,
@@ -45,9 +42,6 @@ router.post("/signup", async (req, res) => {
 });
 
 
-// =====================
-// ✅ LOGIN (FINAL FIXED)
-// =====================
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -57,12 +51,9 @@ router.post("/login", async (req, res) => {
       return res.status(400).json({ msg: "All fields required" });
     }
 
-    // =========================
-    // 🔴 ADMIN LOGIN (HARDCODE)
-    // =========================
     if (email === "admin@gmail.com" && password === "admin785") {
 
-      // find admin user in DB
+    
       const admin = await User.findOne({ email: "admin@gmail.com" });
 
       if (!admin) {
@@ -71,10 +62,9 @@ router.post("/login", async (req, res) => {
         });
       }
 
-      // create token with real Mongo ID
       const token = jwt.sign(
         {
-          id: admin._id,   // ✅ IMPORTANT
+          id: admin._id,   
           role: "admin"
         },
         process.env.JWT_SECRET,
@@ -88,23 +78,19 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    // =========================
-    // 🟢 USER LOGIN
-    // =========================
+    
     const user = await User.findOne({ email });
 
     if (!user) {
       return res.status(400).json({ msg: "User not found" });
     }
 
-    // compare password
     const match = await bcrypt.compare(password, user.password);
 
     if (!match) {
       return res.status(400).json({ msg: "Wrong password" });
     }
 
-    // create token
     const token = jwt.sign(
       {
         id: user._id,

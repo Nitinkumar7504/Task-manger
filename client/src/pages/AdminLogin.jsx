@@ -1,7 +1,7 @@
 import { useState } from "react";
 import API from "../services/api";
 import { useNavigate } from "react-router-dom";
-import "../styles/login.css"; // ✅ reuse same CSS
+import "../styles/login.css"; 
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -19,7 +19,7 @@ export default function AdminLogin() {
 
     // validation
     if (!form.email || !form.password) {
-      setError("All fields required ❌");
+      setError("All fields required ");
       return;
     }
 
@@ -29,7 +29,7 @@ export default function AdminLogin() {
       const res = await API.post("/auth/login", form);
 
       if (res.data.role !== "admin") {
-        setError("Not an admin ❌");
+        setError("Not an admin ");
         return;
       }
 
@@ -39,7 +39,7 @@ export default function AdminLogin() {
       navigate("/admin-dashboard");
 
     } catch (err) {
-      setError(err.response?.data?.msg || "Login failed ❌");
+      setError(err.response?.data?.msg || "Login failed ");
     } finally {
       setLoading(false);
     }

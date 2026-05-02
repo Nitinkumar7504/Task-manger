@@ -13,14 +13,14 @@ const taskSchema = new mongoose.Schema(
       default: ""
     },
 
-    // 🔗 link task to project
+    
     project: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Project",
       required: true
     },
 
-    // 👤 assigned user
+    
     assignedTo: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

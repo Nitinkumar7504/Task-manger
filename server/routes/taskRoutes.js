@@ -2,10 +2,6 @@ const router = require("express").Router();
 const Task = require("../models/Task");
 const auth = require("../middleware/auth");
 
-
-// =============================
-// ✅ CREATE TASK (ADMIN ONLY)
-// =============================
 router.post("/create", auth, async (req, res) => {
   try {
     if (req.user.role !== "admin") {
@@ -14,7 +10,6 @@ router.post("/create", auth, async (req, res) => {
 
     const { title, description, assignedTo, projectId, dueDate } = req.body;
 
-    // ✅ FIXED validation
     if (!title || !assignedTo || !projectId) {
       return res.status(400).json({
         msg: "Title, Project & Assigned User required"
@@ -25,7 +20,7 @@ router.post("/create", auth, async (req, res) => {
       title,
       description,
       assignedTo,
-      project: projectId,   // 🔥 FIXED
+      project: projectId,  
       dueDate
     });
 
@@ -38,9 +33,6 @@ router.post("/create", auth, async (req, res) => {
 });
 
 
-// =============================
-// ✅ GET MY TASKS
-// =============================
 router.get("/my", auth, async (req, res) => {
   try {
     const tasks = await Task.find({
@@ -57,9 +49,6 @@ router.get("/my", auth, async (req, res) => {
 });
 
 
-// =============================
-// ✅ GET TASKS BY PROJECT
-// =============================
 router.get("/project/:projectId", auth, async (req, res) => {
   try {
     const tasks = await Task.find({
@@ -75,10 +64,6 @@ router.get("/project/:projectId", auth, async (req, res) => {
   }
 });
 
-
-// =============================
-// ✅ UPDATE TASK STATUS
-// =============================
 router.put("/:id", auth, async (req, res) => {
   try {
     const task = await Task.findById(req.params.id);
@@ -106,9 +91,6 @@ router.put("/:id", auth, async (req, res) => {
 });
 
 
-// =============================
-// ✅ DELETE TASK (ADMIN ONLY)
-// =============================
 router.delete("/:id", auth, async (req, res) => {
   try {
     if (req.user.role !== "admin") {

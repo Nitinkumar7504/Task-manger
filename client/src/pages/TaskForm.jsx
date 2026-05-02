@@ -24,20 +24,20 @@ export default function TaskForm() {
     setProjects(res.data);
   };
 
-  // 🔥 NOTE: you must create this API if not exists
+  
   const fetchUsers = async () => {
-    const res = await API.get("/users"); // admin only
+    const res = await API.get("/users"); 
     setUsers(res.data);
   };
 
   const handleSubmit = async () => {
     if (!form.title || !form.assignedTo || !form.project || !form.dueDate) {
-      return alert("All fields required ❌");
+      return alert("All fields required ");
     }
 
     await API.post("/tasks/create", form);
 
-    alert("Task Created ✅");
+    alert("Task Created ");
 
     setForm({
       title: "",
@@ -66,7 +66,7 @@ export default function TaskForm() {
         onChange={(e) => setForm({ ...form, description: e.target.value })}
       />
 
-      {/* PROJECT DROPDOWN */}
+      
       <select
         className="task-input"
         value={form.project}
@@ -80,7 +80,7 @@ export default function TaskForm() {
         ))}
       </select>
 
-      {/* USER DROPDOWN */}
+     
       <select
         className="task-input"
         value={form.assignedTo}

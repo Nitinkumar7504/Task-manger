@@ -17,9 +17,6 @@ export default function Projects() {
     dueDate: ""
   });
 
-  // =====================
-  // FETCH PROJECTS
-  // =====================
   const fetchProjects = async () => {
     try {
       const res = await API.get("/projects/my");
@@ -29,9 +26,7 @@ export default function Projects() {
     }
   };
 
-  // =====================
-  // FETCH USERS
-  // =====================
+  
   const fetchUsers = async () => {
     try {
       const res = await API.get("/users");
@@ -46,9 +41,7 @@ export default function Projects() {
     fetchUsers();
   }, []);
 
-  // =====================
-  // CREATE PROJECT
-  // =====================
+  
   const createProject = async () => {
     try {
       if (!name) return alert("Enter project name");
@@ -57,28 +50,26 @@ export default function Projects() {
 
       await API.post("/projects/create", { name });
 
-      alert("Project Created ✅");
+      alert("Project Created ");
 
       setName("");
       fetchProjects();
 
     } catch (err) {
       console.log(err);
-      alert("Error creating project ❌");
+      alert("Error creating project ");
     } finally {
       setLoading(false);
     }
   };
 
-  // =====================
-  // CREATE TASK (FIXED)
-  // =====================
+
   const createTask = async () => {
     try {
       const { title, description, projectId, assignedTo, dueDate } = task;
 
       if (!title || !projectId || !assignedTo) {
-        return alert("Title, Project & User required ❌");
+        return alert("Title, Project & User required ");
       }
 
       await API.post("/tasks/create", {
@@ -89,7 +80,7 @@ export default function Projects() {
         dueDate
       });
 
-      alert("Task Created ✅");
+      alert("Task Created ");
 
       setTask({
         title: "",
@@ -101,14 +92,14 @@ export default function Projects() {
 
     } catch (err) {
       console.log(err);
-      alert("Error creating task ❌");
+      alert("Error creating task ");
     }
   };
 
   return (
     <div className="project-container">
 
-      {/* ================= PROJECT ================= */}
+     
       <h2 className="project-title">Projects</h2>
 
       <div className="project-form">
@@ -136,7 +127,7 @@ export default function Projects() {
         ))}
       </div>
 
-      {/* ================= TASK ================= */}
+     
       <h2 className="project-title" style={{ marginTop: "40px" }}>
         Create Task
       </h2>
@@ -161,7 +152,7 @@ export default function Projects() {
           }
         />
 
-        {/* PROJECT DROPDOWN */}
+     
         <select
           className="project-input"
           value={task.projectId}
@@ -177,7 +168,7 @@ export default function Projects() {
           ))}
         </select>
 
-        {/* USER DROPDOWN */}
+      
         <select
           className="project-input"
           value={task.assignedTo}
