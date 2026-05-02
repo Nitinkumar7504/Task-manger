@@ -1,0 +1,67 @@
+/* ===== MAIN CONTAINER ===== */
+.admin-container {
+  min-height: 100vh;
+  background: #f4f6fb;
+  padding: 30px 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+/* ===== HEADER ===== */
+.admin-container h1 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 5px;
+}
+
+.admin-container p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+/* ===== SECTION WRAPPER ===== */
+.admin-section {
+  margin-top: 30px;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+}
+
+/* subtle hover */
+.admin-section:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== BUTTONS ===== */
+.logout-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #000000, #434343);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #434343, #000000);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .admin-section {
+    padding: 15px;
+  }
+
+  .admin-container h1 {
+    font-size: 26px;
+  }
+}

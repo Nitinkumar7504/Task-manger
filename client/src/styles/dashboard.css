@@ -1,0 +1,173 @@
+/* ===== GLOBAL ===== */
+.container {
+  text-align: center;
+  margin-top: 40px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f7fb;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ===== TITLE ===== */
+.title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 30px;
+}
+
+/* ===== CARDS ===== */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  padding: 25px;
+  width: 180px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  color: #333;
+  background: white;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.card p {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+/* Hover effect */
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* STATUS COLORS */
+.completed {
+  background: linear-gradient(135deg, #a8e063, #56ab2f);
+  color: white;
+}
+
+.pending {
+  background: linear-gradient(135deg, #fceabb, #f8b500);
+  color: white;
+}
+
+.overdue {
+  background: linear-gradient(135deg, #ff9a9e, #ff4e50);
+  color: white;
+}
+
+.card:first-child {
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  color: white;
+}
+
+/* ===== PROGRESS ===== */
+.progress-section {
+  margin-top: 40px;
+}
+
+.progress-section h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: #334155;
+}
+
+.progress-bar {
+  width: 320px;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  margin: 10px auto;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.logout-btn {
+  margin-top: 35px;
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #000000, #434343);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #434343, #000000);
+  transform: scale(1.05);
+}
+
+/* ===== TASK LIST ===== */
+.task-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* ===== TASK CARD ===== */
+.task-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+  text-align: left;
+}
+
+.task-card:hover {
+  transform: translateY(-5px);
+}
+
+.task-card h4 {
+  margin-bottom: 10px;
+  color: #1e293b;
+}
+
+.task-card p {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+/* STATUS BADGES */
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.completed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.overdue {
+  background: #f8d7da;
+  color: #721c24;
+}
